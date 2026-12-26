@@ -226,10 +226,10 @@ export async function installOrderPlacementGuard(
     (route) => {
       const req = route.request();
       const parsed = toURL(req.url());
-      if (!parsed) return route.continue();
+      if (!parsed) return route.fallback();
       return isBlocked(parsed, req.method().toUpperCase(), isApiPath, allowlist)
         ? route.abort('blockedbyclient')
-        : route.continue();
+        : route.fallback();
     },
   );
 }
@@ -248,10 +248,10 @@ export async function installOrderPlacementGuardOnPage(
     (route) => {
       const req = route.request();
       const parsed = toURL(req.url());
-      if (!parsed) return route.continue();
+      if (!parsed) return route.fallback();
       return isBlocked(parsed, req.method().toUpperCase(), isApiPath, allowlist)
         ? route.abort('blockedbyclient')
-        : route.continue();
+        : route.fallback();
     },
   );
 }
@@ -282,7 +282,7 @@ export async function reportOnlyOrderGuard(
           `[order-guard] REPORT-ONLY: ${req.method()} ${parsed.origin}${parsed.pathname} would be blocked in strict mode`,
         );
       }
-      return route.continue();
+      return route.fallback();
     },
   );
 }
